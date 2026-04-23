@@ -30,3 +30,10 @@ cortex-m = { version = "0.7.7" }
 embassy-rp = { version = "0.9", features = ["defmt", "unstable-pac", "time-driver", "critical-section-impl", "rp235xa"] }
 pio = "0.3.0"
 fixed = "1.31.0"
+
+encoder-core = { path = "../encoder-core", features = ["switch"] }
+encoder-rp = { path = "../encoder-rp", features = ["defmt", "switch"] }
+
+[features]
+switch = ["encoder-core/switch", "encoder-rp/switch"]
+default = ["switch"]

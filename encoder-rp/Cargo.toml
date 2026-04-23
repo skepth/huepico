@@ -1,11 +1,27 @@
 [package]
 name = "encoder-rp"
 version = "0.1.0"
-edition = "2024"
-
-[dependencies]
-
+edition = "2021"
+description = "RP2350 PIO implementation of the quadrature encoder driver"
+license = "MIT OR Apache-2.0"
 
 [lib]
 test = false
 bench = false
+
+[features]
+defmt = ["dep:defmt", "encoder-core/defmt"]
+switch = ["encoder-core/switch"]
+
+[dependencies]
+encoder-core = { path = "../encoder-core" }
+
+defmt = { version = "1", optional = true }
+
+embassy-rp = { version = "0.9", features = ["rp235xa"] }
+embassy-sync = { version = "0.7" }
+embassy-executor = { version = "0.9" }
+embassy-time = { version = "0.5" }
+
+fixed = "1.31.0"
+pio = "0.3.0"
